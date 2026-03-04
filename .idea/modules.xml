@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/projetocinema.iml" filepath="$PROJECT_DIR$/.idea/projetocinema.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/projetocinemaJDBC.iml" filepath="$PROJECT_DIR$/.idea/projetocinemaJDBC.iml" />
     </modules>
   </component>
 </project>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataSource name="projetocinema@localhost">
-  <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.53">
+  <database-model serializer="dbm" dbms="POSTGRES" family-id="POSTGRES" format-version="4.54">
     <root id="1">
       <DateStyle>dmy</DateStyle>
       <Grants>1||-9223372036854775808|c|G
@@ -11,9 +11,9 @@
 4||10|c|G
 4||10|C|G
 4||10|T|G</Grants>
-      <IntrospectionStateNumber>779</IntrospectionStateNumber>
+      <IntrospectionStateNumber>782</IntrospectionStateNumber>
       <ServerVersion>17.7</ServerVersion>
-      <StartupTime>1765392015</StartupTime>
+      <StartupTime>1766525925</StartupTime>
       <TimeZones>true ACDT
 true ACSST
 false ACST
@@ -818,7 +818,7 @@ false Zulu
 14751||10|C|G
 14751||-9223372036854775808|U|G
 14751||10|U|G</Grants>
-      <IntrospectionStateNumber>779</IntrospectionStateNumber>
+      <IntrospectionStateNumber>782</IntrospectionStateNumber>
       <ObjectId>16456</ObjectId>
       <OwnerName>postgres</OwnerName>
     </database>
@@ -4241,11 +4241,11 @@ false Zulu
       <AutoIntrospectionLevel>3</AutoIntrospectionLevel>
       <Comment>standard public schema</Comment>
       <Current>1</Current>
-      <LastIntrospectionL1Xid>779</LastIntrospectionL1Xid>
-      <LastIntrospectionL2Xid>779</LastIntrospectionL2Xid>
-      <LastIntrospectionL3Xid>779</LastIntrospectionL3Xid>
+      <LastIntrospectionL1Xid>782</LastIntrospectionL1Xid>
+      <LastIntrospectionL2Xid>782</LastIntrospectionL2Xid>
+      <LastIntrospectionL3Xid>782</LastIntrospectionL3Xid>
       <LastIntrospectionLevel>3</LastIntrospectionLevel>
-      <LastIntrospectionLocalTimestamp>2025-12-10.23:54:49</LastIntrospectionLocalTimestamp>
+      <LastIntrospectionLocalTimestamp>2025-12-23.22:38:07</LastIntrospectionLocalTimestamp>
       <ObjectId>2200</ObjectId>
       <StateNumber>532</StateNumber>
       <OwnerName>pg_database_owner</OwnerName>
@@ -4310,7 +4310,7 @@ false Zulu
     <table id="274" parent="266" name="rooms">
       <DetailsLevel>2</DetailsLevel>
       <ObjectId>16481</ObjectId>
-      <StateNumber>778</StateNumber>
+      <StateNumber>781</StateNumber>
       <AccessMethodId>2</AccessMethodId>
       <OwnerName>postgres</OwnerName>
     </table>
@@ -4539,7 +4539,19 @@ false Zulu
       <StoredType>integer|0s</StoredType>
       <TypeId>23</TypeId>
     </column>
-    <index id="307" parent="274" name="rooms_pkey">
+    <column id="307" parent="274" name="capacity">
+      <Position>5</Position>
+      <StateNumber>780</StateNumber>
+      <StoredType>integer|0s</StoredType>
+      <TypeId>23</TypeId>
+    </column>
+    <column id="308" parent="274" name="number">
+      <Position>6</Position>
+      <StateNumber>781</StateNumber>
+      <StoredType>integer|0s</StoredType>
+      <TypeId>23</TypeId>
+    </column>
+    <index id="309" parent="274" name="rooms_pkey">
       <ColNames>id</ColNames>
       <NameSurrogate>1</NameSurrogate>
       <ObjectId>16484</ObjectId>
@@ -4548,14 +4560,14 @@ false Zulu
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <key id="308" parent="274" name="rooms_pkey">
+    <key id="310" parent="274" name="rooms_pkey">
       <NameSurrogate>1</NameSurrogate>
       <ObjectId>16485</ObjectId>
       <Primary>1</Primary>
       <StateNumber>774</StateNumber>
       <UnderlyingIndexId>16484</UnderlyingIndexId>
     </key>
-    <column id="309" parent="275" name="id">
+    <column id="311" parent="275" name="id">
       <IdentityKind>by-default</IdentityKind>
       <NotNull>1</NotNull>
       <Position>1</Position>
@@ -4564,45 +4576,45 @@ false Zulu
       <SequenceId>16486</SequenceId>
       <TypeId>20</TypeId>
     </column>
-    <column id="310" parent="275" name="date">
+    <column id="312" parent="275" name="date">
       <Position>2</Position>
       <StateNumber>775</StateNumber>
       <StoredType>date|0s</StoredType>
       <TypeId>1082</TypeId>
     </column>
-    <column id="311" parent="275" name="time">
+    <column id="313" parent="275" name="time">
       <Position>3</Position>
       <StateNumber>775</StateNumber>
       <StoredType>time(0)|0s</StoredType>
       <TypeId>1083</TypeId>
     </column>
-    <column id="312" parent="275" name="movie_id">
+    <column id="314" parent="275" name="movie_id">
       <Position>4</Position>
       <StateNumber>775</StateNumber>
       <StoredType>bigint|0s</StoredType>
       <TypeId>20</TypeId>
     </column>
-    <column id="313" parent="275" name="room_id">
+    <column id="315" parent="275" name="room_id">
       <Position>5</Position>
       <StateNumber>775</StateNumber>
       <StoredType>bigint|0s</StoredType>
       <TypeId>20</TypeId>
     </column>
-    <foreign-key id="314" parent="275" name="fk1fq1o3xg1wi3eq173ct46lo8j">
+    <foreign-key id="316" parent="275" name="fk1fq1o3xg1wi3eq173ct46lo8j">
       <ColNames>movie_id</ColNames>
       <ObjectId>16497</ObjectId>
       <StateNumber>777</StateNumber>
       <RefKeyColPositions>1</RefKeyColPositions>
       <RefTableId>16467</RefTableId>
     </foreign-key>
-    <foreign-key id="315" parent="275" name="fkm9xgnx8nvrlppkhsmop8chsgd">
+    <foreign-key id="317" parent="275" name="fkm9xgnx8nvrlppkhsmop8chsgd">
       <ColNames>room_id</ColNames>
       <ObjectId>16502</ObjectId>
       <StateNumber>778</StateNumber>
       <RefKeyColPositions>1</RefKeyColPositions>
       <RefTableId>16481</RefTableId>
     </foreign-key>
-    <index id="316" parent="275" name="session_pkey">
+    <index id="318" parent="275" name="session_pkey">
       <ColNames>id</ColNames>
       <NameSurrogate>1</NameSurrogate>
       <ObjectId>16490</ObjectId>
@@ -4611,7 +4623,7 @@ false Zulu
       <Unique>1</Unique>
       <AccessMethodId>403</AccessMethodId>
     </index>
-    <key id="317" parent="275" name="session_pkey">
+    <key id="319" parent="275" name="session_pkey">
       <NameSurrogate>1</NameSurrogate>
       <ObjectId>16491</ObjectId>
       <Primary>1</Primary>

@@ -1,13 +1,12 @@
 package com.thiago.projetocinema.service;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import com.thiago.projetocinema.exception.NotFoundException;
 import com.thiago.projetocinema.model.Movie;
 import com.thiago.projetocinema.repository.MovieRepository;
 import com.thiago.projetocinema.repository.SessionRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class MovieService {
@@ -25,24 +24,33 @@ public class MovieService {
     }
 
     // Salva um novo filme no sistema
-    public Movie save(Movie m) {
-        return movieRepository.save(m);
+    public Movie save(Movie movie) {
+        return movieRepository.save(movie);
     }
 
     // Procurar pelo ID
-    public Movie findByid(Long id) {
-        return movieRepository.findById(id).orElseThrow(() -> new NotFoundException("Filme nao encontrado"));
+    public Movie findById(Long id) {
+        Movie movie = movieRepository.findById(id);
+        if (movie == null) {
+            throw new NotFoundException("Filme não encontrado");
+        }
+        return movie;
     }
 
     // Remove um filme do sistema
     public void delete(Long id) {
-        Movie m = movieRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Filme nao encontrado"));
-        boolean hasSessions = sessionRepository.existsByMovie(m);
-        if (hasSessions) {
-            throw new NotFoundException("Nao é possivel deletar o filme. Existem sessões vinculadas.");
+        Movie movie = movieRepository.findById(id);
+
+        // Verifica se o filme existe
+        if (movie == null) {
+            throw new NotFoundException("Filme Nao encontrado");
         }
 
-        movieRepository.delete(m);
+        // Verifica se existem sessões vinculadas
+        boolean hasSession = movieRepository.existsById(id);
+        if (hasSession) {
+            throw new RuntimeException("Não é possível deletar o filme. Existem sessões vinculadas.");
+        }
+        movieRepository.delete(id);
     }
 }

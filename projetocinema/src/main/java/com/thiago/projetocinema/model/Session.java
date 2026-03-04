@@ -2,32 +2,65 @@ package com.thiago.projetocinema.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.UUID;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.Setter;
 
-@Entity
-@Table(name = "session")
-@Getter
-@Setter
+
 public class Session {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
-
-    @ManyToOne
     private Movie movie;
-
-    @ManyToOne
     private Room room;
-
     private LocalDate date;
     private LocalTime time;
+
+    public Session() {
+    }
+
+    public Session(LocalDate date, Long id, Movie movie, Room room, LocalTime time) {
+        this.date = date;
+        this.id = id;
+        this.movie = movie;
+        this.room = room;
+        this.time = time;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Movie getMovie() {
+        return movie;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    public LocalTime getTime() {
+        return time;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setMovie(Movie movie) {
+        this.movie = movie;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
+    public void setTime(LocalTime time) {
+        this.time = time;
+    }
 }

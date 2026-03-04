@@ -1,12 +1,5 @@
 package com.thiago.projetocinema.service;
 
-import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.List;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Service;
-
 import com.thiago.projetocinema.dto.CreateSessionRequest;
 import com.thiago.projetocinema.exception.ConflictException;
 import com.thiago.projetocinema.exception.NotFoundException;
@@ -17,8 +10,12 @@ import com.thiago.projetocinema.repository.MovieRepository;
 import com.thiago.projetocinema.repository.ReservationRepository;
 import com.thiago.projetocinema.repository.RoomRepository;
 import com.thiago.projetocinema.repository.SessionRepository;
+import org.springframework.stereotype.Service;
 
-import jakarta.transaction.Transactional;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class SessionService {
@@ -28,7 +25,7 @@ public class SessionService {
     private final ReservationRepository reservationRepository;
 
     public SessionService(SessionRepository sessionRepository, MovieRepository movieRepository,
-            RoomRepository roomRepository, ReservationRepository reservationRepository) {
+                          RoomRepository roomRepository, ReservationRepository reservationRepository) {
         this.sessionRepository = sessionRepository;
         this.movieRepository = movieRepository;
         this.roomRepository = roomRepository;
@@ -44,23 +41,33 @@ public class SessionService {
     }
 
     public Session findById(Long id) {
-        return sessionRepository.findById(id).orElseThrow(() -> new NotFoundException("Session nao Encontrada"));
+        Session session = sessionRepository.findById(id);
+        if (session == null) {
+            throw new NotFoundException("Sessao nao Encontrada");
+        }
+        return session;
     }
 
-    @Transactional
-    public Session create(CreateSessionRequest req) {
-        Movie movie = movieRepository.findById(req.getMovieId())
-                .orElseThrow(() -> new NotFoundException("Filme nao Encontrado"));
 
-        Room room = roomRepository.findById(req.getRoomId())
-                .orElseThrow(() -> new NotFoundException("Sala nao Encontrada"));
+    public Session create(CreateSessionRequest req) {
+        Movie movie = movieRepository.findById(req.getMovieId());
+        if (movie == null) {
+            throw new NotFoundException("Filme Nao encontrada");
+        }
+
+
+        Room room = roomRepository.findByID(req.getRoomId());
+        if (room == null) {
+            throw new NotFoundException("Sala Nao Encontrada");
+        }
+
 
         // Calcula Intervalo da nova sessao
         LocalTime newStart = req.getTime();
         LocalTime newEnd = newStart.plusMinutes(movie.getMinMovie());
 
         // Pega todas sessoes ja existentes na mesma sala e data
-        List<Session> sessions = sessionRepository.findByRoomAndDate(room, req.getDate());
+        List<Session> sessions = sessionRepository.findByRoomAndDate(req.getRoomId(), req.getDate());
 
         // Verefica conflitos de intervalo de tempo
         for (Session existing : sessions) {
@@ -86,14 +93,12 @@ public class SessionService {
     }
 
     public void delete(Long id) {
-        Session s = sessionRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Sessao nao encontrada"));
-
-        boolean hasReservation = reservationRepository.existsBySession(s);
-        if (hasReservation) {
-            throw new NotFoundException("Não é possível deletar a sessão. Existem reservas vinculadas.");
+        Session session = sessionRepository.findById(id);
+        // Verifica se a sessao existe
+        if (session == null) {
+            throw new NotFoundException("Sessao nao Encontrada");
         }
-        sessionRepository.delete(s);
+        sessionRepository.delete(id);
     }
 
     // Transformar em DTOs no controller, aqui só retorno entidades

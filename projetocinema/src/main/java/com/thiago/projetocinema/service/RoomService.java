@@ -1,13 +1,12 @@
 package com.thiago.projetocinema.service;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
-
 import com.thiago.projetocinema.exception.NotFoundException;
 import com.thiago.projetocinema.model.Room;
 import com.thiago.projetocinema.repository.RoomRepository;
 import com.thiago.projetocinema.repository.SessionRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class RoomService {
@@ -31,18 +30,27 @@ public class RoomService {
 
     // Procurar pelo ID
     public Room findById(Long id) {
-        return roomRepository.findById(id).orElseThrow(() -> new NotFoundException("Sala nao encontrada"));
+        Room room = roomRepository.findByID(id);
+        if (room == null) {
+            throw new NotFoundException("Sala nao encontrada");
+        }
+        return room;
     }
 
     // Remove uma sala do sistema
     public void delete(Long id) {
-        Room r = roomRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Sala Deletada"));
+        Room room = roomRepository.findByID(id);
 
-        boolean hasSessions = sessionRepository.existsByRoom(r);
-        if (hasSessions) {
-            throw new NotFoundException("Nao é possivel deletar a sala. Existem sessões vinculadas.");
+        // Verifica se a sala existe
+        if (room == null) {
+            throw new NotFoundException("Sala nao encontrada");
         }
-        roomRepository.delete(r);
+
+        // Verifica se existem sessões vinculadas
+        boolean hasSession = roomRepository.existsById(id);
+        if (hasSession) {
+            throw new NotFoundException("Não é possível deletar a sala. Existem sessões vinculadas.");
+        }
+        roomRepository.delete(id);
     }
 }
